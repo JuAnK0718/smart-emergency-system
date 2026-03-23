@@ -190,8 +190,20 @@ function buildEmergencyCard(emergency, isNew) {
         🕐 ${formatTime(emergency.timestamp)}
       </p>
 
+      ${emergency.coords
+        ? `<p class="em-coords">🛰 Coordenadas: ${emergency.coords.lat}, ${emergency.coords.lng}
+             <a class="em-map-link" href="https://www.google.com/maps?q=${emergency.coords.lat},${emergency.coords.lng}" target="_blank" rel="noopener">Ver en mapa →</a>
+           </p>`
+        : ''}
+
       ${emergency.description
         ? `<p class="em-desc">"${emergency.description}"</p>`
+        : ''}
+
+      ${emergency.photo
+        ? `<div class="em-photo-wrap">
+             <img src="${emergency.photo}" class="em-photo" alt="Foto del reporte" loading="lazy"/>
+           </div>`
         : ''}
 
       <select
@@ -254,3 +266,43 @@ function handleStatusChange(e) {
   /* Refresh stats */
   updateStats(getEmergencies());
 }
+
+/* ============================================================
+   MODULE 2 — Photo fullscreen modal
+   ============================================================ */
+
+/**
+ * Opens a fullscreen modal when clicking a report photo.
+ * Delegates click event from the emergency list container.
+ */
+emergencyList.addEventListener('click', function (e) {
+  const wrap = e.target.closest('.em-photo-wrap');
+  if (!wrap) return;
+
+  const src = wrap.querySelector('.em-photo')?.src;
+  if (!src) return;
+
+  const modal = document.createElement('div');
+  modal.className = 'photo-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-label', 'Foto de la emergencia en pantalla completa');
+  modal.innerHTML = `
+    <img src="${src}" alt="Foto de la emergencia"/>
+    <button class="photo-modal-close" aria-label="Cerrar">✕</button>
+  `;
+
+  /* Close on backdrop or button click */
+  modal.addEventListener('click', function (ev) {
+    if (ev.target === modal || ev.target.closest('.photo-modal-close')) {
+      modal.remove();
+    }
+  });
+
+  /* Close with Escape key */
+  function onKey(ev) {
+    if (ev.key === 'Escape') { modal.remove(); document.removeEventListener('keydown', onKey); }
+  }
+  document.addEventListener('keydown', onKey);
+
+  document.body.appendChild(modal);
+});
