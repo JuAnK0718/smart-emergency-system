@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIGEU — Panel de Entidad</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="entity.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob b1"></div>
+    <div class="mesh-blob b2"></div>
+    <div class="mesh-blob b3"></div>
+  </div>
+
+  <!-- ── Top navigation ── -->
+  <nav class="topbar" role="navigation" aria-label="Barra de navegación">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-logo" aria-hidden="true">🏛️</span>
+        <span class="topbar-title">SIGEU</span>
+        <span class="role-chip entity-chip">Entidad</span>
+      </div>
+      <div class="topbar-right">
+        <!-- Live indicator -->
+        <div class="live-pill" aria-label="Actualizaciones en tiempo real activas" title="Actualización automática cada 3 segundos">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>En vivo</span>
+        </div>
+        <span class="topbar-user" id="topbarUser"></span>
+        <button class="logout-btn" id="logoutBtn" aria-label="Cerrar sesión">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Salir</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Main content ── -->
+  <main class="entity-main" id="mainContent">
+
+    <!-- Page heading -->
+    <div class="page-heading">
+      <div>
+        <h1 class="page-title">Centro de Emergencias</h1>
+        <p class="page-subtitle" id="lastUpdate">Actualizando automáticamente cada 3 segundos</p>
+      </div>
+    </div>
+
+    <!-- ── KPI stat cards ── -->
+    <div class="stats-row" aria-label="Estadísticas de emergencias">
+      <div class="stat-card" id="statTotal">
+        <span class="stat-icon" aria-hidden="true">📋</span>
+        <div>
+          <p class="stat-value" id="valTotal">0</p>
+          <p class="stat-label">Total</p>
+        </div>
+      </div>
+      <div class="stat-card stat-pending" id="statPending">
+        <span class="stat-icon" aria-hidden="true">🔴</span>
+        <div>
+          <p class="stat-value" id="valPending">0</p>
+          <p class="stat-label">Pendientes</p>
+        </div>
+      </div>
+      <div class="stat-card stat-attending" id="statAttending">
+        <span class="stat-icon" aria-hidden="true">🔵</span>
+        <div>
+          <p class="stat-value" id="valAttending">0</p>
+          <p class="stat-label">Atendiendo</p>
+        </div>
+      </div>
+      <div class="stat-card stat-resolved" id="statResolved">
+        <span class="stat-icon" aria-hidden="true">✅</span>
+        <div>
+          <p class="stat-value" id="valResolved">0</p>
+          <p class="stat-label">Resueltos</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Filter toolbar ── -->
+    <div class="filter-bar" role="group" aria-label="Filtros de emergencia">
+      <button class="filter-btn active" data-filter="all">Todas</button>
+      <button class="filter-btn" data-filter="pending">Pendientes</button>
+      <button class="filter-btn" data-filter="attending">Atendiendo</button>
+      <button class="filter-btn" data-filter="resolved">Resueltos</button>
+    </div>
+
+    <!-- ── Emergencies list ── -->
+    <section aria-label="Lista de emergencias">
+      <div id="emergencyList" aria-live="polite" aria-relevant="additions removals">
+        <div class="empty-state" id="emptyState">
+          <p class="empty-icon" aria-hidden="true">📭</p>
+          <p class="empty-title">Sin emergencias registradas</p>
+          <p class="empty-sub">Los reportes ciudadanos aparecerán aquí automáticamente.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="entity.js"></script>
+</body>
+</html>

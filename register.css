@@ -1,0 +1,176 @@
+/* ============================================================
+   SIGEU — register.css
+   Registration page styles
+   ============================================================ */
+
+/* ── Register card ── */
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 36px 28px;
+  animation: cardIn 0.55s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes cardIn {
+  from { opacity:0; transform:translateY(28px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ── Header ── */
+.reg-header {
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: color var(--trans), border-color var(--trans), background var(--trans);
+}
+.back-btn svg { width: 16px; height: 16px; }
+.back-btn:hover {
+  color: var(--text);
+  border-color: var(--border-active);
+  background: var(--card-hover);
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, #8f1a1a, #ff1a1a);
+  border-radius: 14px;
+  color: #fff;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(255,26,26,0.4);
+}
+.brand-badge svg { width: 24px; height: 24px; }
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #fff 30%, #7aadff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.brand-tagline {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ── Role type selector (reuse from login.css) ── */
+.type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.type-btn {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 5px;
+  padding: 14px 10px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--trans);
+  text-align: center;
+}
+.type-btn:hover { border-color: var(--border-active); background: var(--card-hover); }
+.type-btn[data-type="citizen"].active { border-color: var(--citizen); background: var(--citizen-dim); box-shadow: 0 0 20px rgba(34,212,110,0.15); }
+.type-btn[data-type="entity"].active  { border-color: var(--entity);  background: var(--entity-dim);  box-shadow: 0 0 20px rgba(26,108,255,0.2); }
+
+.type-icon { font-size: 1.4rem; line-height: 1; }
+.type-name { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+.type-desc { font-size: 0.7rem; color: var(--text-muted); }
+
+/* ── Contact toggle ── */
+.contact-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.ctoggle-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  font-size: 0.82rem; font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--trans);
+}
+.ctoggle-btn svg { width: 14px; height: 14px; }
+.ctoggle-btn:hover { border-color: var(--border-active); color: var(--text); }
+.ctoggle-btn.active {
+  border-color: var(--blue);
+  background: var(--blue-dim);
+  color: #7aadff;
+}
+
+/* ── Password strength ── */
+.strength-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 99px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.strength-fill.s1 { width: 25%; background: #ef4444; }
+.strength-fill.s2 { width: 50%; background: #f59e0b; }
+.strength-fill.s3 { width: 75%; background: #3b82f6; }
+.strength-fill.s4 { width: 100%; background: var(--citizen); }
+
+.strength-label {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  min-height: 16px;
+  transition: color 0.3s;
+}
+
+/* ── Footer ── */
+.reg-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer-link {
+  color: var(--blue);
+  font-weight: 600;
+  transition: opacity var(--trans);
+}
+.footer-link:hover { opacity: 0.75; text-decoration: underline; }
+
+/* ── Responsive ── */
+@media (max-width: 460px) {
+  .register-card { padding: 28px 18px 22px; }
+  .brand-name { font-size: 1.6rem; }
+}

@@ -1,0 +1,296 @@
+/* ============================================================
+   SIGEU — citizen.css
+   Citizen report panel styles
+   ============================================================ */
+
+/* ── Top navigation ── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,18,32,0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-logo { font-size: 1.3rem; }
+
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+/* Role chip */
+.role-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.citizen-chip {
+  background: var(--citizen-dim);
+  color: var(--citizen);
+  border: 1px solid rgba(34,212,110,0.3);
+}
+
+.entity-chip {
+  background: var(--entity-dim);
+  color: var(--entity);
+  border: 1px solid rgba(26,108,255,0.3);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-user {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .topbar-user { display: block; }
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: rgba(255,61,61,0.1);
+  border: 1px solid rgba(255,61,61,0.25);
+  color: #ff7a7a;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background var(--trans), border-color var(--trans);
+}
+
+.logout-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.logout-btn:hover {
+  background: rgba(255,61,61,0.18);
+  border-color: rgba(255,61,61,0.45);
+}
+
+/* ── Main layout ── */
+.citizen-main {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: pageIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes pageIn {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── Page heading ── */
+.page-heading { }
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Section labels ── */
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 12px;
+}
+
+.required { color: var(--red); }
+
+/* ── Emergency type grid ── */
+.emergency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.etype-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 10px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--trans);
+  text-align: center;
+}
+
+.etype-btn:hover {
+  border-color: var(--border-active);
+  background: var(--card);
+}
+
+/* Active selected state — color by type */
+.etype-btn.selected[data-type="accident"] { border-color:#f59e0b; background:rgba(245,158,11,0.1); }
+.etype-btn.selected[data-type="fire"]     { border-color:#ef4444; background:rgba(239,68,68,0.1);  }
+.etype-btn.selected[data-type="robbery"]  { border-color:#8b5cf6; background:rgba(139,92,246,0.1); }
+.etype-btn.selected[data-type="medical"]  { border-color:#3b82f6; background:rgba(59,130,246,0.1); }
+.etype-btn.selected[data-type="other"]    { border-color:#6b7280; background:rgba(107,114,128,0.1);}
+
+.etype-icon { font-size: 1.8rem; line-height: 1; }
+
+.etype-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── Report form ── */
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.field-textarea {
+  padding: 12px 14px !important;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.send-btn { margin-top: 4px; }
+
+/* Disabled send button until type is selected */
+.send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.send-btn:disabled::after { display: none; }
+
+/* ── My reports section ── */
+.my-reports { }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.empty-msg {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 28px 0;
+}
+
+/* Individual report card in "my reports" */
+.report-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  animation: cardIn 0.35s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes cardIn {
+  from { opacity:0; transform:translateX(-10px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+.report-type-badge {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.report-info { flex: 1; min-width: 0; }
+
+.report-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.report-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.report-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.status-pending   { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.status-attending { background: rgba(59,130,246,0.15);  color: #60a5fa; }
+.status-resolved  { background: rgba(34,212,110,0.12);  color: var(--citizen); }
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+  .citizen-main { padding: 24px 16px 48px; }
+  .page-title { font-size: 1.5rem; }
+  .emergency-grid { grid-template-columns: repeat(3, 1fr); }
+}

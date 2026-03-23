@@ -1,148 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIGEU — Inicio de Sesión</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIGEU — Iniciar Sesión</title>
+  <link rel="stylesheet" href="shared.css"/>
+  <link rel="stylesheet" href="login.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-  <!-- Animated background blobs -->
-  <div class="bg-blobs" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+  <!-- Animated mesh background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-blob b1"></div>
+    <div class="mesh-blob b2"></div>
+    <div class="mesh-blob b3"></div>
   </div>
 
-  <!-- Main page layout -->
-  <main class="page-layout">
+  <main class="page-center">
+    <div class="login-card card">
 
-    <!-- ===== LEFT BRAND PANEL ===== -->
-    <section class="brand-panel">
-      <div class="brand-content">
-
-        <!-- Logo / icon -->
-        <div class="brand-logo">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="32" cy="32" r="28" stroke="white" stroke-width="3" stroke-opacity="0.4"/>
-            <circle cx="32" cy="32" r="20" fill="white" fill-opacity="0.15"/>
-            <path d="M32 18v16" stroke="white" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="32" cy="42" r="3" fill="white"/>
+      <!-- ── Brand header ── -->
+      <header class="login-header">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.5"/>
+            <path d="M20 10v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="20" cy="27" r="2.2" fill="currentColor"/>
           </svg>
         </div>
+        <h1 class="brand-name">SIGEU</h1>
+        <p class="brand-tagline">Sistema de Gestión de Emergencias Urbanas</p>
+      </header>
 
-        <h1 class="brand-title">SIGEU</h1>
-        <p class="brand-subtitle">Sistema Inteligente de Gestión<br/>de Emergencias Urbanas</p>
-
-        <!-- Feature list -->
-        <ul class="feature-list">
-          <li>
-            <span class="feat-icon">📡</span>
-            <span>Monitoreo en tiempo real</span>
-          </li>
-          <li>
-            <span class="feat-icon">🚨</span>
-            <span>Coordinación de unidades</span>
-          </li>
-          <li>
-            <span class="feat-icon">📊</span>
-            <span>Análisis predictivo de riesgos</span>
-          </li>
-          <li>
-            <span class="feat-icon">📝</span>
-            <span>Reportes y estadísticas</span>
-          </li>
-        </ul>
-
-        <p class="brand-version">Módulo 1 · Versión 1.0.0</p>
+      <!-- ── User type selector ── -->
+      <div class="type-selector" role="group" aria-label="Selecciona tu tipo de acceso">
+        <button
+          type="button"
+          class="type-btn active"
+          id="btnCitizen"
+          data-type="citizen"
+          aria-pressed="true"
+        >
+          <span class="type-icon" aria-hidden="true">👤</span>
+          <span class="type-name">Ciudadano</span>
+          <span class="type-desc">Reportar emergencias</span>
+        </button>
+        <button
+          type="button"
+          class="type-btn"
+          id="btnEntity"
+          data-type="entity"
+          aria-pressed="false"
+        >
+          <span class="type-icon" aria-hidden="true">🏛️</span>
+          <span class="type-name">Entidad</span>
+          <span class="type-desc">Hospital · Policía · Bomberos</span>
+        </button>
       </div>
-    </section>
 
-    <!-- ===== RIGHT LOGIN FORM PANEL ===== -->
-    <section class="form-panel">
-      <div class="form-card">
+      <!-- ── Alert ── -->
+      <div class="alert" id="alertBox" role="alert" aria-live="polite"></div>
 
-        <!-- Card header -->
-        <div class="card-header">
-          <div class="header-icon">🔐</div>
-          <h2 class="card-title">Acceso al Sistema</h2>
-          <p class="card-desc">Ingresa tus credenciales para continuar</p>
+      <!-- ── Login form ── -->
+      <form id="loginForm" novalidate>
+
+        <!-- Username -->
+        <div class="field-group" id="grpUser">
+          <label class="field-label" for="username">Usuario</label>
+          <div class="field-wrap">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.582-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <input
+              type="text"
+              id="username"
+              class="field-input"
+              placeholder="Nombre de usuario"
+              autocomplete="username"
+            />
+          </div>
         </div>
 
-        <!-- Alert message (success / error) -->
-        <div class="alert" id="alertBox" role="alert" aria-live="polite" aria-atomic="true"></div>
-
-        <!-- Login form -->
-        <form id="loginForm" novalidate>
-
-          <!-- Username field -->
-          <div class="field-group" id="usernameGroup">
-            <label class="field-label" for="username">Usuario</label>
-            <div class="field-wrapper">
-              <span class="field-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M4 21c0-4 3.582-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <input
-                type="text"
-                id="username"
-                class="field-input"
-                placeholder="Nombre de usuario"
-                autocomplete="username"
-              />
-            </div>
+        <!-- Password -->
+        <div class="field-group" id="grpPass">
+          <label class="field-label" for="password">Contraseña</label>
+          <div class="field-wrap">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <input
+              type="password"
+              id="password"
+              class="field-input"
+              placeholder="Contraseña"
+              autocomplete="current-password"
+            />
+            <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Mostrar/ocultar contraseña">
+              <svg id="eyeIcon" viewBox="0 0 24 24" fill="none">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
           </div>
+        </div>
 
-          <!-- Password field -->
-          <div class="field-group" id="passwordGroup">
-            <label class="field-label" for="password">Contraseña</label>
-            <div class="field-wrapper">
-              <span class="field-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"/>
-                </svg>
-              </span>
-              <input
-                type="password"
-                id="password"
-                class="field-input"
-                placeholder="Contraseña"
-                autocomplete="current-password"
-              />
-              <!-- Toggle password visibility button -->
-              <button type="button" class="toggle-btn" id="togglePassword" aria-label="Mostrar/ocultar contraseña">
-                <svg class="eye-icon" id="eyeIcon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
-                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
-                </svg>
-              </button>
-            </div>
-          </div>
+        <!-- Submit -->
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-text">Ingresar al Sistema</span>
+          <span class="btn-spinner" id="spinner" aria-hidden="true"></span>
+        </button>
 
-          <!-- Submit button -->
-          <button type="submit" class="submit-btn" id="submitBtn">
-            <span class="btn-text">Iniciar Sesión</span>
-            <span class="btn-spinner" id="btnSpinner" aria-hidden="true"></span>
-          </button>
+      </form>
 
-        </form>
+      <!-- ── Footer ── -->
+      <p class="login-footer">
+        ¿No tienes cuenta?
+        <a href="register.html" class="footer-link">Regístrate aquí</a>
+      </p>
 
-        <!-- Footer note -->
-        <p class="form-footer">
-          ¿Problemas para acceder? Contacta al administrador del sistema.
-        </p>
-
-      </div>
-    </section>
-
+    </div>
   </main>
 
-  <script src="script.js"></script>
+  <script src="storage.js"></script>
+  <script src="login.js"></script>
 </body>
 </html>
