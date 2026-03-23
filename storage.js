@@ -85,7 +85,18 @@ function getEmergencies() {
  * @param {Array<Object>} list
  */
 function saveEmergencies(list) {
-  localStorage.setItem(KEYS.EMERGENCIES, JSON.stringify(list));
+  try {
+    localStorage.setItem(KEYS.EMERGENCIES, JSON.stringify(list));
+  } catch (e) {
+    /* localStorage quota exceeded — strip photos and retry */
+    console.warn('SIGEU: localStorage quota exceeded, saving without photos.');
+    const stripped = list.map(em => ({ ...em, photo: em.photo ? '[foto_guardada]' : null }));
+    try {
+      localStorage.setItem(KEYS.EMERGENCIES, JSON.stringify(stripped));
+    } catch (e2) {
+      console.error('SIGEU: Could not save emergencies even without photos.', e2);
+    }
+  }
 }
 
 /**

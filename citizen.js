@@ -5,6 +5,33 @@
 
 'use strict';
 
+/* ============================================================
+   PHOTO COMPRESSION
+   ============================================================ */
+
+function compressPhoto(base64) {
+  return new Promise(function (resolve) {
+    const img = new Image();
+    img.onload = function () {
+      const MAX = 800;
+      let w = img.width;
+      let h = img.height;
+      if (w > MAX || h > MAX) {
+        if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+        else       { w = Math.round(w * MAX / h); h = MAX; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width  = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      resolve(canvas.toDataURL('image/jpeg', 0.6));
+    };
+    img.onerror = function () { resolve(base64); };
+    img.src = base64;
+  });
+}
+
+
 /* Route guard: only citizens can access this page */
 const session = requireRole('citizen');
 
@@ -44,6 +71,38 @@ let selectedType  = null;
 let capturedPhoto = null;   // base64 string or null
 let gpsCoords     = null;   // { lat, lng } or null
 let cameraStream  = null;   // MediaStream or null
+
+/* ============================================================
+   PHOTO COMPRESSION — reduces base64 size before saving
+   ============================================================ */
+
+/**
+ * Compresses a base64 image to max 800px and quality 0.6.
+ * Keeps localStorage usage well under the 5MB browser limit.
+ * @param {string} base64 - Original base64 string
+ * @returns {Promise<string>} Compressed base64 string
+ */
+function compressPhoto(base64) {
+  return new Promise(function (resolve) {
+    const img = new Image();
+    img.onload = function () {
+      const MAX = 800;
+      let w = img.width;
+      let h = img.height;
+      if (w > MAX || h > MAX) {
+        if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+        else       { w = Math.round(w * MAX / h); h = MAX; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width  = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      resolve(canvas.toDataURL('image/jpeg', 0.6));
+    };
+    img.onerror = function () { resolve(base64); };
+    img.src = base64;
+  });
+}
 
 /* ============================================================
    INIT
@@ -320,14 +379,17 @@ reportForm.addEventListener('submit', async function (e) {
   const locationText = locationIn.value.trim() ||
     (gpsCoords ? `Lat: ${gpsCoords.lat}, Lng: ${gpsCoords.lng}` : randomLocation());
 
-  /* Save emergency with photo and GPS coords */
+  /* Compress photo before saving to avoid localStorage 5MB quota errors on GitHub Pages */
+  const finalPhoto = capturedPhoto ? await compressPhoto(capturedPhoto) : null;
+
+  /* Save emergency with compressed photo and GPS coords */
   addEmergency(
     {
       type:        selectedType,
       description: descIn.value.trim(),
       location:    locationText,
-      photo:       capturedPhoto,          // base64 or null
-      coords:      gpsCoords,              // { lat, lng } or null
+      photo:       finalPhoto,             // compressed base64 or null
+      coords:      gpsCoords,             // { lat, lng } or null
     },
     session
   );
