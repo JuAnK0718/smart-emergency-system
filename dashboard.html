@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIGEU — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* Basic placeholder style for the future dashboard */
+    :root {
+      --grad: linear-gradient(135deg, #1b3fa6 0%, #1263e8 50%, #e84118 100%);
+      --bg:   #0b0f1a;
+      --text: #e8eaf0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      padding: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(18,99,232,0.2);
+      border: 1px solid rgba(18,99,232,0.4);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    p {
+      color: #8a93a8;
+      font-size: 1rem;
+      max-width: 400px;
+      line-height: 1.6;
+    }
+    a.back-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 28px;
+      background: var(--grad);
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    a.back-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .icon { font-size: 3rem; }
+  </style>
+</head>
+<body>
+  <span class="badge">Módulo 2 — Próximamente</span>
+  <div class="icon">🚨</div>
+  <h1>Dashboard SIGEU</h1>
+  <p>
+    ¡Bienvenido al sistema! Este módulo está en construcción.
+    Aquí se mostrará el panel principal de gestión de emergencias.
+  </p>
+  <a href="index.html" class="back-btn">← Volver al inicio de sesión</a>
+</body>
+</html>
