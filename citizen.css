@@ -294,3 +294,261 @@
   .page-title { font-size: 1.5rem; }
   .emergency-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ============================================================
+   MODULE 2 — Location banner
+   ============================================================ */
+
+.location-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 500;
+  background: rgba(26,108,255,0.08);
+  border: 1px solid rgba(26,108,255,0.2);
+  color: #7aadff;
+  transition: all 0.4s ease;
+  min-height: 42px;
+}
+
+.location-banner.success {
+  background: rgba(34,212,110,0.08);
+  border-color: rgba(34,212,110,0.25);
+  color: var(--citizen);
+}
+
+.location-banner.error {
+  background: rgba(245,158,11,0.08);
+  border-color: rgba(245,158,11,0.25);
+  color: #f59e0b;
+}
+
+.loc-spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(122,173,255,0.3);
+  border-top-color: #7aadff;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  flex-shrink: 0;
+  display: block;
+}
+
+.loc-icon { font-size: 1rem; flex-shrink: 0; display: none; }
+
+/* ============================================================
+   MODULE 2 — Camera section
+   ============================================================ */
+
+.camera-section { }
+
+.optional-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  background: rgba(255,255,255,0.05);
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+
+/* Camera container box */
+.camera-box {
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--trans);
+  min-height: 180px;
+  position: relative;
+}
+
+.camera-box:has(#cameraLive:not([style*="display:none"])) {
+  border-style: solid;
+  border-color: var(--citizen);
+}
+
+/* Idle state */
+.camera-idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.camera-idle-icon { font-size: 2.2rem; line-height: 1; opacity: 0.6; }
+.camera-idle-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+.camera-idle-sub   { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+
+.camera-actions-idle {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cam-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--trans);
+}
+
+.cam-action-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.primary-cam {
+  background: var(--blue-dim);
+  border: 1px solid rgba(26,108,255,0.4);
+  color: #7aadff;
+}
+.primary-cam:hover {
+  background: rgba(26,108,255,0.25);
+  border-color: var(--blue);
+}
+
+.secondary-cam {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.secondary-cam:hover {
+  border-color: var(--border-active);
+  color: var(--text);
+}
+
+/* Live video feed */
+.camera-live {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+#videoFeed {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.camera-overlay-btns {
+  position: absolute;
+  bottom: 16px;
+  left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Shutter button */
+.cam-capture-btn {
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 3px solid #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+  position: relative;
+}
+.cam-capture-btn:hover { background: rgba(255,255,255,0.25); transform: scale(1.05); }
+.cam-capture-btn:active { transform: scale(0.95); }
+
+.capture-ring {
+  width: 46px; height: 46px;
+  background: #fff;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Close camera button */
+.cam-close-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  position: absolute;
+  top: 12px; right: 12px;
+  transition: background var(--trans);
+}
+.cam-close-btn:hover { background: rgba(255,61,61,0.5); }
+.cam-close-btn svg { width: 16px; height: 16px; }
+
+/* Photo preview */
+.camera-preview {
+  position: relative;
+  width: 100%;
+}
+
+#photoPreview {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.preview-overlay-btns {
+  position: absolute;
+  bottom: 12px;
+  left: 12px; right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.preview-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem; font-weight: 600;
+  cursor: pointer;
+  transition: all var(--trans);
+}
+.preview-btn svg { width: 14px; height: 14px; }
+
+.retake-btn {
+  background: rgba(0,0,0,0.65);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+.retake-btn:hover { background: rgba(0,0,0,0.8); }
+
+.preview-ok-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--citizen);
+  background: rgba(34,212,110,0.12);
+  border: 1px solid rgba(34,212,110,0.3);
+  padding: 5px 12px;
+  border-radius: 99px;
+  backdrop-filter: blur(6px);
+}
+
+/* Report card photo thumbnail */
+.report-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+

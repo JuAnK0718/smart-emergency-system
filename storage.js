@@ -102,6 +102,8 @@ function addEmergency(data, reporter) {
     type:        data.type,
     description: data.description || '',
     location:    data.location    || 'Sin ubicación',
+    photo:       data.photo       || null,
+    coords:      data.coords      || null,
     reporter:    reporter.username,
     status:      'pending',
     timestamp:   new Date().toISOString(),

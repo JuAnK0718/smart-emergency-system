@@ -17,7 +17,7 @@
     <div class="mesh-blob b3"></div>
   </div>
 
-  <!-- ── Top navigation bar ── -->
+  <!-- Top navigation bar -->
   <nav class="topbar" role="navigation" aria-label="Barra de navegación">
     <div class="topbar-inner">
       <div class="topbar-brand">
@@ -39,7 +39,7 @@
     </div>
   </nav>
 
-  <!-- ── Main content ── -->
+  <!-- Main content -->
   <main class="citizen-main" id="mainContent">
 
     <!-- Page heading -->
@@ -51,50 +51,106 @@
     <!-- Alert box -->
     <div class="alert" id="alertBox" role="alert" aria-live="polite"></div>
 
-    <!-- ── Emergency type grid ── -->
+    <!-- Emergency type grid -->
     <section aria-label="Tipo de emergencia">
       <p class="section-label">Tipo de emergencia <span class="required" aria-hidden="true">*</span></p>
       <div class="emergency-grid" id="emergencyGrid" role="group" aria-label="Selecciona el tipo de emergencia">
-
         <button type="button" class="etype-btn" data-type="accident" aria-pressed="false">
           <span class="etype-icon" aria-hidden="true">🚗</span>
           <span class="etype-label">Accidente</span>
         </button>
-
         <button type="button" class="etype-btn" data-type="fire" aria-pressed="false">
           <span class="etype-icon" aria-hidden="true">🔥</span>
           <span class="etype-label">Incendio</span>
         </button>
-
         <button type="button" class="etype-btn" data-type="robbery" aria-pressed="false">
           <span class="etype-icon" aria-hidden="true">🦹</span>
           <span class="etype-label">Robo</span>
         </button>
-
         <button type="button" class="etype-btn" data-type="medical" aria-pressed="false">
           <span class="etype-icon" aria-hidden="true">🏥</span>
           <span class="etype-label">Emergencia médica</span>
         </button>
-
         <button type="button" class="etype-btn" data-type="other" aria-pressed="false">
           <span class="etype-icon" aria-hidden="true">⚠️</span>
           <span class="etype-label">Otro</span>
         </button>
+      </div>
+    </section>
+
+    <!-- MODULE 2: Location status banner -->
+    <div class="location-banner" id="locationBanner" aria-live="polite">
+      <span class="loc-spinner" id="locSpinner" aria-hidden="true"></span>
+      <span class="loc-icon" id="locIcon" aria-hidden="true"></span>
+      <span id="locationMsg">Obteniendo ubicación...</span>
+    </div>
+
+    <!-- MODULE 2: Camera / photo section -->
+    <section class="camera-section" aria-label="Foto de la emergencia">
+      <p class="section-label">Foto de la emergencia <span class="optional-tag">opcional</span></p>
+
+      <!-- Camera preview area -->
+      <div class="camera-box" id="cameraBox">
+
+        <!-- Idle state: activate camera button -->
+        <div class="camera-idle" id="cameraIdle">
+          <span class="camera-idle-icon" aria-hidden="true">📷</span>
+          <p class="camera-idle-title">Adjuntar foto</p>
+          <p class="camera-idle-sub">Activa la cámara o sube una imagen</p>
+          <div class="camera-actions-idle">
+            <button type="button" class="cam-action-btn primary-cam" id="startCameraBtn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="2"/></svg>
+              Usar cámara
+            </button>
+            <label class="cam-action-btn secondary-cam" for="fileInput" role="button" tabindex="0">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Subir imagen
+            </label>
+            <input type="file" id="fileInput" accept="image/*" capture="environment" class="hidden" aria-label="Subir imagen"/>
+          </div>
+        </div>
+
+        <!-- Live camera feed -->
+        <div class="camera-live" id="cameraLive" style="display:none;">
+          <video id="videoFeed" autoplay playsinline muted aria-label="Vista previa de cámara"></video>
+          <div class="camera-overlay-btns">
+            <button type="button" class="cam-capture-btn" id="captureBtn" aria-label="Tomar foto">
+              <span class="capture-ring" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="cam-close-btn" id="closeCameraBtn" aria-label="Cerrar cámara">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <!-- Hidden canvas used to capture frame -->
+          <canvas id="snapCanvas" style="display:none;" aria-hidden="true"></canvas>
+        </div>
+
+        <!-- Photo preview after capture -->
+        <div class="camera-preview" id="cameraPreview" style="display:none;">
+          <img id="photoPreview" alt="Foto capturada de la emergencia"/>
+          <div class="preview-overlay-btns">
+            <button type="button" class="preview-btn retake-btn" id="retakeBtn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><polyline points="1 4 1 10 7 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 15a9 9 0 1 0 .49-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Volver a tomar
+            </button>
+            <span class="preview-ok-badge" aria-hidden="true">✅ Foto lista</span>
+          </div>
+        </div>
 
       </div>
     </section>
 
-    <!-- ── Report form ── -->
+    <!-- Report form -->
     <form id="reportForm" novalidate class="report-form">
 
-      <!-- Location -->
+      <!-- Location text (auto-filled) -->
       <div class="field-group" id="grpLocation">
         <label class="field-label" for="location">Ubicación aproximada</label>
         <div class="field-wrap">
           <span class="field-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4.5 8-11a8 8 0 0 0-16 0c0 6.5 8 11 8 11z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="11" r="3" stroke="currentColor" stroke-width="2"/></svg>
           </span>
-          <input type="text" id="location" class="field-input" placeholder="Ej: Calle 72 con Cra 15, Bogotá"/>
+          <input type="text" id="location" class="field-input" placeholder="Obteniendo ubicación GPS..."/>
         </div>
       </div>
 
@@ -118,7 +174,7 @@
 
     </form>
 
-    <!-- ── My recent reports ── -->
+    <!-- My recent reports -->
     <section class="my-reports" aria-label="Mis reportes recientes">
       <h2 class="section-title">Mis reportes recientes</h2>
       <div id="myReportsList" aria-live="polite" aria-relevant="additions">
